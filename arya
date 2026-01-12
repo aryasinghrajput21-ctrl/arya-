@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Abhay Baby!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f9d423, #ff4e50);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #00000033;
+  }
+
+  #wishBtn {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffdd59;
+    color: #333;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-bottom: 20px;
+  }
+
+  #wishBtn:hover {
+    transform: scale(1.1);
+  }
+
+  #wishText {
+    font-size: 2em;
+    display: none;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .balloon, .confetti {
+    position: absolute;
+  }
+
+  .balloon {
+    width: 50px;
+    height: 70px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  .confetti {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg);}
+    100% { transform: translateY(100vh) rotate(360deg);}
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Abhay Baby! 🎉</h1>
+<button id="wishBtn">Click for your special wish!</button>
+<div id="wishText">Wishing you a day full of laughter, love, and crazy fun! 🥳🎂</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn = document.getElementById('wishBtn');
+const wish = document.getElementById('wishText');
+const music = document.getElementById('music');
+
+btn.addEventListener('click', () => {
+  wish.style.display = 'block';
+  music.play();
+  createBalloons(20);
+  createConfetti(50);
+});
+
+function getRandomColor() {
+  const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#5f27cd', '#ff9ff3'];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function createBalloons(num) {
+  for (let i = 0; i < num; i++) {
+    let balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.backgroundColor = getRandomColor();
+    balloon.style.left = Math.random() * 100 + 'vw';
+    balloon.style.animationDuration = (3 + Math.random() * 5) + 's';
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 8000);
+  }
+}
+
+function createConfetti(num) {
+  for (let i = 0; i < num; i++) {
+    let confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.backgroundColor = getRandomColor();
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
